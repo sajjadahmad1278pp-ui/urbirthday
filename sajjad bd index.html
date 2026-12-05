@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sajjad 👑</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--gold:#e9bd62;
+--cream:#fff0ce;
+--dark:#080604;
+}
+
+body{
+background:#080604;
+color:white;
+font-family:Georgia,serif;
+text-align:center;
+overflow-x:hidden;
+}
+
+button{
+cursor:pointer;
+border:1px solid var(--gold);
+background:linear-gradient(135deg,#ffe6a0,#b77a25);
+color:#1b1004;
+padding:13px 24px;
+border-radius:30px;
+font-size:15px;
+font-weight:bold;
+margin:9px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.07);
+box-shadow:0 0 25px #e9bd62;
+}
+
+.intro{
+position:fixed;
+inset:0;
+z-index:1000;
+background:radial-gradient(circle,#38200c,#080604 70%);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+}
+
+.intro h1{
+color:var(--gold);
+font-size:clamp(35px,8vw,65px);
+text-shadow:0 0 25px gold;
+margin:20px;
+}
+
+.intro p{
+color:#f5dfb4;
+margin:15px;
+font-size:18px;
+}
+
+/* CURTAINS */
+
+.curtain{
+position:fixed;
+top:0;
+height:100vh;
+width:51%;
+z-index:900;
+background:repeating-linear-gradient(
+90deg,#49200a 0px,#a96a21 15px,
+#f2cb76 30px,#794018 45px
+);
+box-shadow:inset 0 0 70px #160a03;
+transition:transform 2.7s cubic-bezier(.7,0,.2,1);
+}
+
+.left-curtain{left:0}
+.right-curtain{right:0}
+
+.open-left{transform:translateX(-105%)}
+.open-right{transform:translateX(105%)}
+
+/* MAIN */
+
+.main{
+display:none;
+min-height:100vh;
+padding:35px 15px;
+background:
+radial-gradient(ellipse at center,#38220c,#100a05 60%,#030201);
+position:relative;
+}
+
+.main.show{display:block}
+
+.title{
+color:var(--gold);
+font-size:clamp(35px,7vw,67px);
+margin:25px 0;
+text-shadow:0 0 25px #b98131;
+}
+
+.subtitle{
+color:#e9d7af;
+font-size:19px;
+line-height:1.8;
+}
+
+.gold-line{
+width:180px;
+height:2px;
+background:var(--gold);
+margin:20px auto;
+box-shadow:0 0 15px gold;
+}
+
+.section-title{
+color:var(--gold);
+font-size:30px;
+margin:35px 0 20px;
+}
+
+/* SPRINKLES */
+
+.sprinkles{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:20;
+overflow:hidden;
+}
+
+.sprinkle{
+position:absolute;
+top:-20px;
+width:5px;
+height:12px;
+border-radius:4px;
+animation:sprinkleFall linear forwards;
+}
+
+@keyframes sprinkleFall{
+to{
+transform:translateY(110vh) rotate(850deg);
+opacity:0;
+}
+}
+
+.sprinkle-burst{
+position:fixed;
+pointer-events:none;
+z-index:500;
+width:7px;
+height:13px;
+border-radius:3px;
+animation:burst 1.8s ease-out forwards;
+}
+
+@keyframes burst{
+0%{transform:translate(0,0) rotate(0);opacity:1}
+100%{
+transform:translate(var(--x),var(--y)) rotate(700deg);
+opacity:0;
+}
+}
+
+/* BALLOONS */
+
+.balloon-area{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+margin:40px auto;
+max-width:700px;
+}
+
+.balloon{
+width:75px;
+height:95px;
+border-radius:50% 50% 45% 45%;
+position:relative;
+cursor:pointer;
+animation:float 3s ease-in-out infinite alternate;
+box-shadow:inset -12px -10px 15px #0005,
+inset 8px 5px 15px #ffffff55,0 0 15px #ffffff33;
+}
+
+.balloon:before{
+content:"";
+position:absolute;
+width:2px;
+height:80px;
+background:#d6bd8a;
+top:94px;
+left:50%;
+}
+
+.balloon:after{
+content:"";
+position:absolute;
+bottom:-5px;
+left:45%;
+border-left:5px solid transparent;
+border-right:5px solid transparent;
+border-bottom:8px solid currentColor;
+}
+
+.balloon:nth-child(1){background:#c21e48;color:#c21e48}
+.balloon:nth-child(2){background:#e5b32c;color:#e5b32c}
+.balloon:nth-child(3){background:#236da1;color:#236da1}
+.balloon:nth-child(4){background:#873a91;color:#873a91}
+.balloon:nth-child(5){background:#168a68;color:#168a68}
+.balloon:nth-child(6){background:#e87827;color:#e87827}
+.balloon:nth-child(7){background:#d14d9b;color:#d14d9b}
+.balloon:nth-child(8){background:#6488dc;color:#6488dc}
+
+@keyframes float{
+from{transform:translateY(0) rotate(-4deg)}
+to{transform:translateY(-20px) rotate(4deg)}
+}
+
+.balloon.popped{
+animation:pop .3s forwards;
+pointer-events:none;
+}
+
+@keyframes pop{
+to{transform:scale(1.7);opacity:0}
+}
+
+.heart{
+position:fixed;
+pointer-events:none;
+font-size:25px;
+z-index:700;
+animation:heartFly 2.5s forwards;
+}
+
+@keyframes heartFly{
+0%{transform:translate(0,0) scale(.5);opacity:1}
+100%{transform:translate(var(--x),-260px) scale(1.5);opacity:0}
+}
+
+/* WISHES */
+
+.wishes{
+max-width:750px;
+margin:45px auto;
+padding:30px 20px;
+border:1px solid #b88a3e;
+background:linear-gradient(145deg,#211307,#080604);
+border-radius:18px;
+box-shadow:0 0 30px #b9813122;
+}
+
+.wishes h2{
+color:var(--gold);
+font-size:30px;
+margin-bottom:20px;
+}
+
+.wish{
+display:none;
+color:#f8e8c6;
+font-size:19px;
+line-height:2;
+padding:20px 10px;
+min-height:145px;
+animation:appear .8s;
+}
+
+.wish.active{display:flex;align-items:center;justify-content:center}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.wish-number{
+color:#c9a35c;
+margin:15px;
+}
+
+/* CAKE */
+
+.cake-section{margin:60px auto 35px}
+
+.cake{
+width:280px;
+height:230px;
+margin:35px auto;
+position:relative;
+transition:.7s;
+}
+
+.plate{
+position:absolute;
+bottom:0;
+left:-25px;
+width:330px;
+height:18px;
+background:linear-gradient(#fff2cc,#c2a66c,#6d542f);
+border-radius:50%;
+box-shadow:0 7px 15px #000;
+}
+
+.tier{
+position:absolute;
+border-radius:12px 12px 20px 20px;
+box-shadow:inset 0 -12px 15px #592c16;
+transition:.9s;
+}
+
+.bottom{
+width:260px;
+height:85px;
+bottom:15px;
+left:10px;
+background:linear-gradient(90deg,#67351f,#f3c18b 20%,#e5a76c 75%,#69381d);
+}
+
+.middle{
+width:210px;
+height:68px;
+bottom:100px;
+left:35px;
+background:linear-gradient(90deg,#54234a,#e9a6c8 25%,#e7a3bd 75%,#512044);
+}
+
+.top{
+width:155px;
+height:55px;
+bottom:168px;
+left:62px;
+background:linear-gradient(90deg,#71420c,#ffdf90 25%,#e8bd62 75%,#71420c);
+}
+
+.icing{
+position:absolute;
+top:0;
+width:100%;
+height:17px;
+background:#fff0db;
+border-radius:50%;
+}
+
+.decor{
+position:absolute;
+top:25px;
+left:20%;
+color:#ffeb9b;
+font-size:23px;
+letter-spacing:8px;
+}
+
+.cherry{
+position:absolute;
+top:8px;
+left:50%;
+width:13px;
+height:13px;
+background:#a90022;
+border-radius:50%;
+box-shadow:20px 3px #a90022,-20px 3px #a90022;
+}
+
+.candle{
+position:absolute;
+bottom:223px;
+width:9px;
+height:37px;
+background:repeating-linear-gradient(45deg,#fff 5px,#d49b2f 10px);
+border-radius:3px;
+z-index:5;
+}
+
+.candle.one{left:105px}
+.candle.two{left:136px}
+.candle.three{left:167px}
+
+.flame{
+position:absolute;
+top:-19px;
+left:1px;
+width:8px;
+height:17px;
+background:radial-gradient(#fff9ad,#ff8b00,#e52c00);
+border-radius:50% 50% 30% 30%;
+animation:flicker .3s infinite alternate;
+box-shadow:0 0 18px orange;
+}
+
+@keyframes flicker{
+to{transform:scale(.8) rotate(8deg)}
+}
+
+.cake.cut .bottom{transform:translateX(-18px) rotate(-4deg)}
+.cake.cut .middle{transform:translateX(16px) rotate(3deg)}
+.cake.cut .top{transform:translateY(-8px)}
+
+.cake-message{
+color:var(--gold);
+margin:20px;
+line-height:1.8;
+}
+
+/* LONG MESSAGE */
+
+.final-message{
+max-width:750px;
+margin:50px auto;
+padding:35px 22px;
+border:1px solid #b88a3e;
+border-radius:18px;
+background:linear-gradient(145deg,#211307,#080604);
+box-shadow:0 0 30px #b9813122;
+}
+
+.final-message h2{
+color:var(--gold);
+font-size:29px;
+margin-bottom:25px;
+}
+
+.final-message p{
+line-height:2.1;
+color:#efdfbd;
+font-size:18px;
+}
+
+/* FIREWORKS */
+
+.firework{
+position:fixed;
+font-size:25px;
+pointer-events:none;
+z-index:800;
+animation:firework 2s forwards;
+}
+
+@keyframes firework{
+0%{transform:scale(.2);opacity:1}
+100%{transform:translate(var(--x),var(--y)) scale(2);opacity:0}
+}
+
+footer{
+color:#c6a76b;
+padding:35px 15px;
+line-height:2;
+}
+
+@media(max-width:500px){
+.balloon-area{gap:18px}
+.balloon{width:57px;height:75px}
+.cake{transform:scale(.85);transform-origin:top center;margin-bottom:-30px}
+.wishes{padding:22px 12px}
+.wish{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro">
+<h1>✨ A Special Day ✨</h1>
+<p>A royal celebration is waiting for you...</p>
+<h2 style="color:#f4d18b;margin:15px">For Sajjad ❤️</h2>
+<button onclick="openCelebration()">OPEN YOUR SURPRISE</button>
+</div>
+
+<div class="curtain left-curtain" id="left"></div>
+<div class="curtain right-curtain" id="right"></div>
+
+<div class="sprinkles" id="sprinkles"></div>
+
+<main class="main" id="main">
+
+<h1 class="title">Happy Birthday Sajjad!</h1>
+<div class="gold-line"></div>
+
+<p class="subtitle">
+Today the world celebrates someone truly special. ❤️
+<br>
+A day filled with love, laughter, happiness and golden memories!
+</p>
+
+<h2 class="section-title">🎈 POP YOUR BALLOONS 🎈</h2>
+<p class="subtitle">Eight colourful balloons, eight special surprises!</p>
+
+<div class="balloon-area">
+<div class="balloon" onclick="popBalloon(this,0)"></div>
+<div class="balloon" onclick="popBalloon(this,1)"></div>
+<div class="balloon" onclick="popBalloon(this,2)"></div>
+<div class="balloon" onclick="popBalloon(this,3)"></div>
+<div class="balloon" onclick="popBalloon(this,4)"></div>
+<div class="balloon" onclick="popBalloon(this,5)"></div>
+<div class="balloon" onclick="popBalloon(this,6)"></div>
+<div class="balloon" onclick="popBalloon(this,7)"></div>
+</div>
+
+<!-- 30 WISHES -->
+
+<div class="wishes">
+<h2>💌 30 Special Wishes For Sajjad</h2>
+
+<p style="color:#d9bd89;line-height:1.8">
+Every wish is written with love. Open them one by one!
+</p>
+
+<div class="wish active">🎉 1. Dear Sajjad, may your birthday be filled with happiness, laughter and beautiful memories. You deserve every wonderful thing life has to offer!</div>
+
+<div class="wish">❤️ 2. May every new morning bring fresh opportunities, every evening bring peace, and every moment give you a reason to smile.</div>
+
+<div class="wish">🌟 3. May your dreams become reality, your efforts bring success, and your journey be filled with countless achievements.</div>
+
+<div class="wish">🥳 4. May you always be surrounded by people who appreciate you, support you and make your life more beautiful.</div>
+
+<div class="wish">💎 5. Remember that every year is another chapter of your amazing story. Make this chapter your best one yet!</div>
+
+<div class="wish">🌹 6. May your life shine brighter than the stars, your heart stay full of hope, and your days overflow with blessings.</div>
+
+<div class="wish">🎂 7. Here's to unforgettable adventures, unexpected happiness, genuine friendships and a future full of success!</div>
+
+<div class="wish">👑 8. Keep believing in yourself, keep moving forward and never stop chasing the things that make you happy.</div>
+
+<div class="wish">💖 9. May Allah bless you with happiness, good health, success, peace and countless beautiful moments. Ameen!</div>
+
+<div class="wish">🎊 10. Once again, HAPPY BIRTHDAY SAJJAD! May this year be extraordinary and may your smile never fade!</div>
+
+<div class="wish">🌈 11. May your life be as colourful as a rainbow and as beautiful as a garden full of flowers.</div>
+
+<div class="wish">✨ 12. May every challenge make you stronger and every achievement remind you how capable you are.</div>
+
+<div class="wish">💫 13. May you discover new opportunities, explore wonderful places and create memories worth remembering forever.</div>
+
+<div class="wish">🌻 14. May happiness find you even on ordinary days and may kindness always surround you.</div>
+
+<div class="wish">🏆 15. May your hard work open doors to opportunities you never imagined and achievements you will always be proud of.</div>
+
+<div class="wish">🎁 16. May life surprise you with wonderful gifts, unexpected blessings and beautiful new beginnings.</div>
+
+<div class="wish">💛 17. May your heart always have reasons to celebrate and your mind always have dreams to follow.</div>
+
+<div class="wish">🦋 18. May you grow with every experience, learn from every journey and become even more amazing with each passing year.</div>
+
+<div class="wish">🌙 19. May your nights be peaceful, your mornings hopeful and your future brighter than you ever imagined.</div>
+
+<div class="wish">🎵 20. May your life always have beautiful music, genuine laughter and moments that make your heart happy.</div>
+
+<div class="wish">🌍 21. May the world offer you endless possibilities and may you have the courage to explore them all.</div>
+
+<div class="wish">💐 22. May you receive the same kindness, happiness and love that you bring into the lives of others.</div>
+
+<div class="wish">🔥 23. Never let a difficult day make you forget how much potential you have. Keep going and keep shining!</div>
+
+<div class="wish">🌟 24. May every goal you set bring you closer to the future you dream about.</div>
+
+<div class="wish">🤲 25. May Allah protect you from difficulties, guide you towards goodness and fill your life with barakah. Ameen!</div>
+
+<div class="wish">🎈 26. May your birthday be the beginning of twelve months filled with adventures, celebrations and wonderful surprises.</div>
+
+<div class="wish">💝 27. May your friendships grow stronger, your memories become sweeter and your happiness become endless.</div>
+
+<div class="wish">🌺 28. May you always find beauty in little things and strength in every new beginning.</div>
+
+<div class="wish">🥇 29. May you achieve things that make you proud, inspire others and remind you that every effort matters.</div>
+
+<div class="wish">👑 30. Dear Sajjad, this is your special day! Keep smiling, keep dreaming, keep shining. Happy Birthday once again! ❤️</div>
+
+<button onclick="nextWish()">NEXT WISH →</button>
+<button onclick="previousWish()">← PREVIOUS</button>
+
+<p class="wish-number" id="wishCounter">Wish 1 of 30</p>
+</div>
+
+<!-- CAKE -->
+
+<section class="cake-section">
+<h2 class="section-title">🎂 Your Royal Birthday Cake 🎂</h2>
+
+<p class="subtitle">A beautiful cake made specially for you!</p>
+
+<div class="cake" id="cake">
+
+<div class="plate"></div>
+
+<div class="tier bottom">
+<div class="icing"></div>
+<div class="decor">✦ ✧ ✦ ✧</div>
+</div>
+
+<div class="tier middle">
+<div class="icing"></div>
+<div class="decor">❀ ✧ ❀</div>
+</div>
+
+<div class="tier top">
+<div class="icing"></div>
+<div class="cherry"></div>
+</div>
+
+<div class="candle one"><div class="flame"></div></div>
+<div class="candle two"><div class="flame"></div></div>
+<div class="candle three"><div class="flame"></div></div>
+
+</div>
+
+<p class="cake-message" id="cakeMessage">
+Make a beautiful wish before blowing out your candles!
+</p>
+
+<button onclick="blowCandles()">🕯️ BLOW OUT CANDLES</button>
+<button onclick="cutCake()">🔪 CUT THE CAKE</button>
+
+</section>
+
+<!-- LONG FINAL MESSAGE -->
+
+<div class="final-message">
+
+<h2>👑 A Special Birthday Letter For Sajjad 👑</h2>
+
+<p>
+Dear Sajjad,
+<br><br>
+
+Today is not just another date on the calendar. It is a beautiful reminder of another year of your life, another year of experiences, memories, lessons and opportunities.
+<br><br>
+
+On this special day, I wish you happiness that never ends, success that makes you proud and peace that stays in your heart.
+<br><br>
+
+May all the beautiful dreams you keep in your heart slowly become reality. May your hard work bring amazing results, and may every new chapter of your life be better than the last.
+<br><br>
+
+Always remember that life is not about being perfect. It is about learning, growing, trying again and appreciating the little moments that make everything worthwhile.
+<br><br>
+
+Never stop believing in yourself. You have a future waiting to be explored, opportunities waiting to be discovered and beautiful memories waiting to be created.
+<br><br>
+
+May Allah bless your every step, grant you good health, protect you from difficulties, increase your happiness and give you success in everything that is good for you.
+<br><br>
+
+May your family always remain happy, your friendships remain genuine and your heart always find reasons to be grateful.
+<br><br>
+
+I hope this birthday brings you wonderful surprises, unforgettable laughter, beautiful gifts and moments that you will remember for years.
+<br><br>
+
+You deserve a day filled with smiles, a year filled with achievements and a life filled with blessings.
+<br><br>
+
+Keep shining like a star, keep dreaming like a king and keep moving forward with confidence.
+<br><br>
+
+<strong style="color:#e9bd62;font-size:25px">
+HAPPY BIRTHDAY, SAJJAD! ❤️
+</strong>
+
+<br><br>
+With best wishes, happiness and lots of love! 🎉
+</p>
+
+</div>
+
+<button onclick="grandCelebration()">🎆 GRAND CELEBRATION 🎆</button>
+
+<footer>
+✨ Made with love for Sajjad ✨
+<br>
+May your life always shine like gold.
+<br><br>
+❤️ Stay Blessed. Stay Amazing. ❤️
+</footer>
+
+</main>
+
+<script>
+
+// OPEN CURTAINS
+
+function openCelebration(){
+
+document.getElementById("intro").style.display="none";
+
+document.getElementById("main").classList.add("show");
+
+setTimeout(()=>{
+document.getElementById("left").classList.add("open-left");
+document.getElementById("right").classList.add("open-right");
+},100);
+
+setTimeout(grandCelebration,2000);
+}
+
+// SPRINKLES
+
+const colors=[
+"#ffd700","#ff4f81","#3dc5ff",
+"#ffffff","#9d5cff","#43d99b",
+"#ff9e36","#f3d9a2"
+];
+
+function makeSprinkles(amount=80){
+
+for(let i=0;i<amount;i++){
+
+const s=document.createElement("div");
+s.className="sprinkle";
+
+s.style.left=Math.random()*100+"vw";
+s.style.background=colors[Math.floor(Math.random()*colors.length)];
+s.style.animationDuration=(2+Math.random()*4)+"s";
+s.style.animationDelay=Math.random()*1.5+"s";
+
+document.getElementById("sprinkles").appendChild(s);
+
+setTimeout(()=>s.remove(),6500);
+}
+}
+
+function sprinkleBurst(x,y,amount=45){
+
+for(let i=0;i<amount;i++){
+
+const s=document.createElement("div");
+
+s.className="sprinkle-burst";
+
+s.style.left=x+"px";
+s.style.top=y+"px";
+s.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+s.style.setProperty("--x",(Math.random()*360-180)+"px");
+s.style.setProperty("--y",(Math.random()*360-180)+"px");
+
+document.body.appendChild(s);
+
+setTimeout(()=>s.remove(),2000);
+}
+}
+
+// BALLOONS
+
+const balloonWishes=[
+"You are born to shine! 🌟",
+"May success follow you everywhere! 👑",
+"Keep smiling and spreading happiness! ❤️",
+"Dream big and achieve bigger! 💎",
+"May Allah bless your life! 🤲",
+"May happiness always find you! 🎉",
+"Your future is full of possibilities! 🌈",
+"Keep shining, Sajjad! ✨"
+];
+
+function popBalloon(balloon,index){
+
+if(balloon.classList.contains("popped"))return;
+
+balloon.classList.add("popped");
+
+const rect=balloon.getBoundingClientRect();
+
+sprinkleBurst(rect.left+rect.width/2,rect.top+rect.height/2,45);
+
+for(let i=0;i<18;i++){
+
+const h=document.createElement("div");
+h.className="heart";
+
+h.innerHTML=["❤️","💛","💚","💙","💜","💖"][
+Math.floor(Math.random()*6)
+];
+
+h.style.left=rect.left+rect.width/2+"px";
+h.style.top=rect.top+"px";
+
+h.style.setProperty("--x",(Math.random()*300-150)+"px");
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),2600);
+}
+
+setTimeout(()=>{
+alert("🎈 "+balloonWishes[index]);
+},250);
+}
+
+// WISH SLIDER
+
+let currentWish=0;
+
+const wishes=document.querySelectorAll(".wish");
+
+function showWish(){
+
+wishes.forEach(w=>w.classList.remove("active"));
+
+wishes[currentWish].classList.add("active");
+
+document.getElementById("wishCounter").innerText=
+"Wish "+(currentWish+1)+" of "+wishes.length;
+}
+
+function nextWish(){
+
+currentWish=(currentWish+1)%wishes.length;
+showWish();
+sprinkleBurst(window.innerWidth/2,window.innerHeight*.6,18);
+}
+
+function previousWish(){
+
+currentWish=(currentWish-1+wishes.length)%wishes.length;
+showWish();
+}
+
+// CANDLES
+
+let candlesOff=false;
+
+function blowCandles(){
+
+if(candlesOff){
+document.getElementById("cakeMessage").innerText=
+"Your candles are already off! Make your beautiful wish! ❤️";
+return;
+}
+
+document.querySelectorAll(".flame").forEach(f=>{
+f.style.display="none";
+});
+
+candlesOff=true;
+
+document.getElementById("cakeMessage").innerText=
+"✨ Your candles are off! May every beautiful wish come true! ✨";
+
+sprinkleBurst(window.innerWidth/2,window.innerHeight*.45,80);
+
+grandCelebration();
+}
+
+// CUT CAKE
+
+let cakeCut=false;
+
+function cutCake(){
+
+if(cakeCut){
+document.getElementById("cakeMessage").innerText=
+"The cake is already cut! Time to enjoy the celebration! 🎂";
+return;
+}
+
+document.getElementById("cake").classList.add("cut");
+
+cakeCut=true;
+
+document.getElementById("cakeMessage").innerText=
+"🎉 The birthday cake has been cut! Happy Birthday Sajjad! ❤️";
+
+sprinkleBurst(window.innerWidth/2,window.innerHeight*.45,100);
+
+grandCelebration();
+}
+
+// CONFETTI
+
+function confetti(amount=100){
+
+for(let i=0;i<amount;i++){
+
+const p=document.createElement("div");
+
+p.className="sprinkle";
+
+p.style.position="fixed";
+p.style.top="-20px";
+p.style.left=Math.random()*100+"vw";
+p.style.background=colors[Math.floor(Math.random()*colors.length)];
+p.style.width="8px";
+p.style.height="14px";
+p.style.zIndex="600";
+p.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(p);
+
+setTimeout(()=>p.remove(),6000);
+}
+}
+
+// GRAND CELEBRATION
+
+function grandCelebration(){
+
+confetti(140);
+makeSprinkles(65);
+
+for(let i=0;i<40;i++){
+
+const f=document.createElement("div");
+
+f.className="firework";
+f.innerHTML=["✨","🌟","💖","🎆","⭐"][
+Math.floor(Math.random()*5)
+];
+
+f.style.left=(Math.random()*90+5)+"vw";
+f.style.top=(Math.random()*75+10)+"vh";
+
+f.style.setProperty("--x",(Math.random()*180-90)+"px");
+f.style.setProperty("--y",(Math.random()*180-90)+"px");
+
+document.body.appendChild(f);
+
+setTimeout(()=>f.remove(),2200);
+}
+}
+
+</script>
+
+</body>
+</html>
